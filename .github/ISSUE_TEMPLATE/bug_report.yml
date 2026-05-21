@@ -1,0 +1,205 @@
+name: Bug Report
+description: Found something broken? Fill this form so the team can reproduce and fix it quickly.
+title: "[BUG] "
+labels:
+  - bug
+  - "status: new"
+body:
+
+  - type: markdown
+    attributes:
+      value: |
+        ## Report a Bug
+        Fill in every required field ( * ). The more detail you provide, the faster it gets fixed.
+        **To attach a screenshot — just drag and drop the image into any text box.**
+
+  # ── WHAT & WHERE ─────────────────────────────────────────────────────────
+
+  - type: input
+    id: page_url
+    attributes:
+      label: "Page URL *"
+      description: Copy and paste the full URL from your browser address bar while on the broken page.
+      placeholder: "https://solar-crm.com/dashboard/leads/123"
+    validations:
+      required: true
+
+  - type: input
+    id: section
+    attributes:
+      label: "Which part of the page is broken? *"
+      description: Name the button, card, popup, table, or section where the problem appears.
+      placeholder: "e.g. Lead card status badge  /  Save button in the popup  /  Stats table"
+    validations:
+      required: true
+
+  - type: textarea
+    id: summary
+    attributes:
+      label: "Describe the bug in one or two sentences *"
+      placeholder: "The status badge shows blue instead of green when a lead is marked as Won."
+    validations:
+      required: true
+
+  # ── SCREENSHOTS ───────────────────────────────────────────────────────────
+
+  - type: markdown
+    attributes:
+      value: |
+        ---
+        ### Screenshots
+        A picture is worth a thousand words. Please attach at least one screenshot showing the problem.
+        **How to take a screenshot on Windows:** Press `Windows + Shift + S`, select the area, then paste it below with `Ctrl + V`  — or drag the saved image file into the box.
+
+  - type: textarea
+    id: screenshot_bug
+    attributes:
+      label: "Screenshot — what it looks like NOW (broken) *"
+      description: Drag your screenshot here, or paste with Ctrl+V. Draw a circle or arrow on the broken part if you can.
+      placeholder: "[ drag or paste screenshot here ]"
+    validations:
+      required: true
+
+  - type: textarea
+    id: screenshot_expected
+    attributes:
+      label: "Screenshot — what it SHOULD look like (optional)"
+      description: If you have an old screenshot, a design reference, or another screen that shows the correct behaviour, attach it here. If not, skip this.
+      placeholder: "[ drag or paste reference screenshot here — or leave blank ]"
+    validations:
+      required: false
+
+  - type: textarea
+    id: screen_recording
+    attributes:
+      label: "Screen recording (optional)"
+      description: |
+        For bugs involving popups, animations, or multi-step flows, a short video helps a lot.
+        Free tool to record your screen: Xbox Game Bar — press Windows + G, click Record.
+        Attach the .mp4 file here by dragging it in.
+      placeholder: "[ drag video file here — or leave blank ]"
+    validations:
+      required: false
+
+  # ── STEPS TO REPRODUCE ────────────────────────────────────────────────────
+
+  - type: textarea
+    id: steps
+    attributes:
+      label: "Steps to reproduce the bug *"
+      description: Write down exactly what you clicked, typed, or selected — step by step. The more specific, the better.
+      placeholder: |
+        1. Go to the Leads page
+        2. Click on any lead with the status "Won"
+        3. Look at the status badge in the top-right of the lead card
+        4. The badge is blue — it should be green
+    validations:
+      required: true
+
+  - type: dropdown
+    id: reproducibility
+    attributes:
+      label: "How often does this happen? *"
+      options:
+        - "Every time — always happens"
+        - "Most of the time"
+        - "Sometimes — comes and goes"
+        - "Happened only once"
+    validations:
+      required: true
+
+  # ── EXPECTED VS ACTUAL ────────────────────────────────────────────────────
+
+  - type: textarea
+    id: expected
+    attributes:
+      label: "What should happen? *"
+      placeholder: "The status badge should be green when the lead is marked as Won."
+    validations:
+      required: true
+
+  - type: textarea
+    id: actual
+    attributes:
+      label: "What actually happens? *"
+      placeholder: "The badge shows blue no matter what status the lead has."
+    validations:
+      required: true
+
+  # ── ENVIRONMENT ───────────────────────────────────────────────────────────
+
+  - type: dropdown
+    id: browser
+    attributes:
+      label: "Which browser are you using? *"
+      options:
+        - Chrome
+        - Edge
+        - Firefox
+        - Other
+    validations:
+      required: true
+
+  - type: dropdown
+    id: device
+    attributes:
+      label: "What device are you on? *"
+      description: This helps catch layout issues on different screen sizes.
+      options:
+        - Desktop / Laptop (large screen)
+        - Tablet
+        - Mobile phone
+    validations:
+      required: true
+
+  # ── IMPACT ────────────────────────────────────────────────────────────────
+
+  - type: dropdown
+    id: severity
+    attributes:
+      label: "How bad is this bug? *"
+      options:
+        - "Blocker — I cannot use this part of the app at all"
+        - "Major — the feature is broken but I can work around it"
+        - "Minor — it works but something looks or feels wrong"
+        - "Cosmetic — small visual issue, no impact on usage"
+    validations:
+      required: true
+
+  - type: dropdown
+    id: regression
+    attributes:
+      label: "Was this working correctly before? *"
+      options:
+        - "Yes — it used to work and now it is broken"
+        - "No — it has never worked correctly"
+        - "Not sure"
+    validations:
+      required: true
+
+  # ── EXTRA INFO ────────────────────────────────────────────────────────────
+
+  - type: textarea
+    id: additional
+    attributes:
+      label: "Anything else that might help? (optional)"
+      description: Which record, lead name, or data triggered the bug? Does it only happen in certain situations? Any other detail you noticed.
+      placeholder: |
+        e.g. Only happens with leads created before March 2025
+        e.g. The lead name is "Acme Corp", status = Won
+    validations:
+      required: false
+
+  # ── VERIFICATION ──────────────────────────────────────────────────────────
+
+  - type: textarea
+    id: verification
+    attributes:
+      label: "How will you know the bug is fixed? *"
+      description: Write the exact steps you will follow to check that the fix works correctly.
+      placeholder: |
+        1. Open a lead with status "Won" — badge should be green
+        2. Open a lead with status "Lost" — badge should be red
+        3. Open a lead with status "In Progress" — badge should be yellow
+    validations:
+      required: true
