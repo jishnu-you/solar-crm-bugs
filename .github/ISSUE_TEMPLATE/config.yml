@@ -1,0 +1,5 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Ask a question
+    url: https://github.com/jishnu-you/solar-crm-bugs/discussions
+    about: For questions, use Discussions — not Issues.
